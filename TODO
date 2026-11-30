@@ -1,0 +1,24 @@
+TODO:
+
+Architecture (decided, see plugin/reverse_engineering.md):
+- Core idle sim (gold/fruit/eggs) is LOCAL + AES-encrypted save + _manifest.json MD5 tamper check.
+  No server API for harvesting; no save-edit without the native key. => drive the game.
+- Runtime finding: game schedules Android alarms (dumpsys alarm, no root) for egg/farm events.
+  watch mode wakes on those + a gold floor, foregrounds game, collects by screen, backgrounds.
+
+Built + tested headlessly against phone R5CX21AE5XT (Windows adb):
+- adb screenshot/tap/swipe/home/wake, template matching, step engine, scheduler (watch/alarms).
+- `watch --plan` correctly picks soonest alarm vs gold floor. Capture works (720x1560).
+
+BLOCKED ON USER — need the game open to capture templates:
+- Unlock phone, open Hatch Dragons to a screen with gold bubbles + a ripe bush (+ ready egg if any)
+- Then: `python plugin/main.py grab`  -> send me the png, OR crop yourself:
+    python plugin/main.py crop plugin/screenshots/<f>.png gold_ready X Y W H
+    python plugin/main.py match gold_ready        # verify
+- Templates needed: gold_ready, fruit_ready, egg_ready, hatch_button, place_button,
+  collect_button, ok_button, claim_button, close_x  (see `main.py templates`)
+
+After templates:
+- Tune thresholds; add map swipe steps if habitats span multiple screens
+- Confirm hatch flow (egg -> hatch -> place) against real UI
+- Run `watch` for real end-to-end

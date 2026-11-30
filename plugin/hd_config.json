@@ -1,0 +1,56 @@
+{
+    "adb_path": "/mnt/c/Users/pooty/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "serial": "R5CX21AE5XT",
+    "package": "com.runawayplay.dragons",
+    "launch_wait_s": 25,
+    "threshold": 0.85,
+    "scales": [1.0],
+    "tap_jitter_px": 4,
+    "delay_s": [0.35, 0.8],
+    "gold_floor_s": 7200,
+    "background_after": true,
+    "schedule_tasks": ["gold", "fruit", "hatch"],
+    "tasks": {
+        "popups": {
+            "enabled": true,
+            "interval": null,
+            "steps": [
+                {"tap_all": ["collect_button", "ok_button", "claim_button", "close_x"], "passes": 4}
+            ]
+        },
+        "gold": {
+            "enabled": true,
+            "interval": 60,
+            "steps": [
+                {"tap_all": ["gold_ready"], "passes": 3}
+            ]
+        },
+        "fruit": {
+            "enabled": true,
+            "interval": 120,
+            "steps": [
+                {"tap_all": ["fruit_ready"], "passes": 3}
+            ]
+        },
+        "hatch": {
+            "enabled": true,
+            "interval": 120,
+            "steps": [
+                {"tap": "egg_ready", "required": true},
+                {"wait_tap": "hatch_button", "timeout": 5},
+                {"wait_tap": "place_button", "timeout": 8, "required": false},
+                {"run": "popups"}
+            ]
+        },
+        "events": {
+            "enabled": false,
+            "interval": 600,
+            "steps": [
+                {"tap": "event_icon", "required": true},
+                {"sleep": 2},
+                {"tap_all": ["event_claim"], "passes": 5},
+                {"tap": "close_x"}
+            ]
+        }
+    }
+}
